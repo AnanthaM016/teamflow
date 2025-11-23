@@ -15,13 +15,11 @@ const port = process.env.PORT || 5000;
 
 const app = express();
 
-app.use(
-  cors({
-    origin: ["https://mern-task-manager-app.netlify.app", "http://localhost:3000", "http://localhost:3001"],
-    methods: ["GET", "POST", "DELETE", "PUT"],
-    credentials: true,
-  })
-);
+        app.use(cors({
+          origin: '*', // Replace with your frontend URL
+          credentials: true 
+        }));
+
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
