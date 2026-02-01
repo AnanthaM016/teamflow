@@ -34,7 +34,6 @@ const AddUser = ({ open, setOpen, userData }) => {
       } else {
         const res = await addNewUser({
           ...data,
-          password: data?.email,
         }).unwrap();
         toast.success("New User added successfully");
       }
@@ -104,6 +103,20 @@ const AddUser = ({ open, setOpen, userData }) => {
               })}
               error={errors.role ? errors.role.message : ""}
             />
+            
+            {!userData && (
+              <Textbox
+                placeholder='Password'
+                type='password'
+                name='password'
+                label='Password'
+                className='w-full rounded'
+                register={register("password", {
+                  required: "Password is required!",
+                })}
+                error={errors.password ? errors.password.message : ""}
+              />
+            )}
           </div>
 
           {isLoading || isUpdating ? (

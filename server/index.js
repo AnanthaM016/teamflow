@@ -16,7 +16,7 @@ const port = process.env.PORT || 5000;
 const app = express();
 
         app.use(cors({
-          origin: '*', // Replace with your frontend URL
+          origin: 'https://3000-firebase-teamflow-1763300492074.cluster-ejd22kqny5htuv5dfowoyipt52.cloudworkstations.dev',
           credentials: true 
         }));
 

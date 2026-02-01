@@ -4,6 +4,7 @@ const API_URL = "/api";
 
 const baseQuery = fetchBaseQuery({
   baseUrl: API_URL,
+  credentials: 'include',
   prepareHeaders: (headers, { getState }) => {
     const token = getState().auth.user?.token;
 

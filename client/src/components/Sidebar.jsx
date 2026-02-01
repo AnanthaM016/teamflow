@@ -91,7 +91,7 @@ const Sidebar = () => {
           <MdOutlineAddTask className='text-white text-2xl font-black' />
         </p>
         <span className='text-2xl font-bold text-black dark:text-white'>
-          TaskMe
+          Team Flow
         </span>
       </h1>
 
@@ -101,13 +101,9 @@ const Sidebar = () => {
         ))}
       </div>
 
-      <div className=''>
-        <button className='w-full flex gap-2 p-2 items-center text-lg text-gray-800 dark:text-white'>
-          <MdSettings />
-          <span>Settings</span>
-        </button>
-      </div>
+      
     </div>
+   
   );
 };
 

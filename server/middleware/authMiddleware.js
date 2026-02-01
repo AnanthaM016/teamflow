@@ -9,27 +9,32 @@ const protectRoute = asyncHandler(async (req, res, next) => {
     try {
       const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
 
-      const resp = await User.findById(decodedToken.userId).select(
+      const user = await User.findById(decodedToken.userId).select(
         "isAdmin email"
       );
 
-      req.user = {
-        email: resp.email,
-        isAdmin: resp.isAdmin,
-        userId: decodedToken.userId,
-      };
-
-      next();
+      if (user) {
+        req.user = {
+          email: user.email,
+          isAdmin: user.isAdmin,
+          userId: decodedToken.userId,
+        };
+        next();
+      } else {
+        return res
+          .status(401)
+          .json({ status: false, message: "Not authorized: User not found." });
+      }
     } catch (error) {
       console.error(error);
       return res
         .status(401)
-        .json({ status: false, message: "Not authorized. Try login again." });
+        .json({ status: false, message: "Not authorized: Token verification failed." });
     }
   } else {
     return res
       .status(401)
-      .json({ status: false, message: "Not authorized. Try login again." });
+      .json({ status: false, message: "Not authorized: No token provided in cookies." });
   }
 });
 

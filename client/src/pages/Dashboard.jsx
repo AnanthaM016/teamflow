@@ -21,7 +21,7 @@ const Card = ({ label, count, bg, icon }) => {
       <div className='h-full flex flex-1 flex-col justify-between'>
         <p className='text-base text-gray-600'>{label}</p>
         <span className='text-2xl font-semibold'>{count}</span>
-        <span className='text-sm text-gray-400'>{"111 last month"}</span>
+        <span className='text-sm text-gray-400'>{"last month"}</span>
       </div>
       <div
         className={clsx(
@@ -86,13 +86,13 @@ const Dashboard = () => {
   return (
     <div className='h-full py-4'>
       <>
-        <div className='grid grid-cols-1 md:grid-cols-4 gap-5'>
+        <div className='grid grid-cols-1 md:grid-cols-4 gap-2'>
           {stats?.map(({ icon, bg, label, total }, index) => (
             <Card key={index} icon={icon} bg={bg} label={label} count={total} />
           ))}
         </div>
 
-        <div className='w-full bg-white my-16 p-4 rounded shadow-sm'>
+        <div className='w-full bg-white my-5 p-4 rounded shadow-sm'>
           <h4 className='text-xl text-gray-500 font-bold mb-2'>
             Chart by Priority
           </h4>
